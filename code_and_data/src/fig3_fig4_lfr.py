@@ -29,7 +29,7 @@ for metric, fignum in [("NMI", 3), ("ARI", 4)]:
     ax.set_ylim(-0.03, 1.05)
     ax.grid(alpha=0.3)
     ax.legend(ncol=2, fontsize=9)
-    plt.title(f"Fig. {fignum}  {metric} on LFR benchmarks with varying mixing parameter", fontsize=12)
+    plt.title(f"{metric} on LFR benchmarks versus the mixing parameter $\\mu$", fontsize=12)
     plt.tight_layout()
     plt.savefig(os.path.join(FIG, f"fig{fignum}_lfr_{metric.lower()}.png"), dpi=300, bbox_inches="tight")
     plt.savefig(os.path.join(FIG, f"fig{fignum}_lfr_{metric.lower()}.pdf"), bbox_inches="tight")

@@ -26,7 +26,7 @@ for i, kk in enumerate(ks_range[:-1]):
     ax.annotate("", xy=(kk + 1, desc[i + 1]), xytext=(kk, desc[i]),
                 arrowprops=dict(arrowstyle="<->", color="#c0392b", lw=1.0))
 ax.set_xlabel("Number of clusters $k$ (cut rank)")
-ax.set_ylabel("Merge distance $w$")
+ax.set_ylabel(r"Merge distance $\lambda$ (MST edge weight)")
 ax.set_title("(a) 0-dim persistence: descending MST merge distances")
 
 ax = axes[1]
@@ -53,7 +53,7 @@ bestk = Ks[int(np.argmax(Qs))]
 ax.axvline(bestk, color="gray", ls=":", lw=1.2)
 ax.text(bestk + 0.15, min(Qs), f"$\\hat{{k}}$={bestk}", fontsize=10)
 ax.set_title("(b) Modularity selection over persistence candidates")
-fig.suptitle("Fig. 2  Persistent-homology-guided estimation of the community number (Football)", y=1.02, fontsize=12)
+
 plt.tight_layout()
 plt.savefig(os.path.join(FIG, "fig2_persistence.png"), dpi=300, bbox_inches="tight")
 plt.savefig(os.path.join(FIG, "fig2_persistence.pdf"), bbox_inches="tight")

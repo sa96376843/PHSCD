@@ -10,8 +10,6 @@ Pipeline:
   (3) seed-guided constrained clustering (labeled nodes keep their labels)
   (4) margin-based boundary refinement driven by local modularity gain
 """
-import sys as _sys
-_sys.path.append('/mnt/agents/pylibs')
 import numpy as np
 import networkx as nx
 from scipy.sparse.csgraph import minimum_spanning_tree, connected_components
@@ -149,6 +147,8 @@ def _modularity_gain(G, v, comm, assign, m2, degrees):
 def boundary_refine(G, Z, assign, seeds, labels, margin_pct=0.3, max_iter=10):
     n = Z.shape[0]
     k = assign.max() + 1
+    if k < 2:
+        return assign, 0
     centers = np.vstack([Z[assign == c].mean(0) for c in range(k)])
     S = _cosine_sim(np.vstack([Z]))
     Sc = _cosine_sim(np.vstack([centers]))
@@ -192,7 +192,8 @@ def _nx_modularity(G, assign):
 
 def phscd(G, seeds=None, labels=None, k_true=None, dim=64, p=1.0, q=1.0,
           num_walks=10, walk_length=40, use_persistence=True,
-          use_seeds=True, use_refine=True, seed=0, Z=None):
+          use_seeds=True, use_refine=True, seed=0, Z=None, open_world=False,
+          k_given=None):
     """Returns (assignment array aligned with list(G.nodes()), estimated k).
     Pass precomputed embeddings via Z to skip the (expensive) walk/training
     stage when running multiple configurations on the same graph."""
@@ -203,15 +204,32 @@ def phscd(G, seeds=None, labels=None, k_true=None, dim=64, p=1.0, q=1.0,
         nodes = list(G.nodes())
     n = len(nodes)
     has_seeds = bool(use_seeds and seeds is not None and len(seeds))
-    if has_seeds:
-        # Semi-supervised mode: the number of distinct seed labels is a strong
-        # closed-world prior on k; persistence candidates serve the
-        # unsupervised variant (ablated below).
+    if has_seeds and not open_world:
+        # Semi-supervised mode (closed-world label coverage): the number of
+        # distinct seed labels is a strong prior on k; persistence candidates
+        # serve the unsupervised variant (ablated below).
         k = len(set(labels))
         assign = seeded_kmeans(Z, seeds, labels, k, seed=seed)
+    elif has_seeds and open_world:
+        # Open-world mode: seeds may cover only k_s < k_true communities.
+        # Fuse the seed prior with persistence candidates: candidate counts
+        # are {k_s} plus all persistence candidates larger than k_s; the
+        # final k maximises modularity under the seed constraints.
+        k_s = len(set(labels))
+        cand, _ = persistence_candidates(Z, k_max=max(4, int(np.sqrt(n))))
+        cand = sorted({k_s} | {c for c in cand if c > k_s})
+        best = (None, -np.inf, None)
+        for k in cand:
+            a = seeded_kmeans(Z, seeds, labels, k, seed=seed)
+            q_mod = _nx_modularity(G, a)
+            if q_mod > best[1]:
+                best = (a, q_mod, k)
+        assign, _, k = best
     else:
         # Unsupervised mode: persistence-derived candidates + modularity choice
-        if use_persistence:
+        if k_given is not None:
+            cand = [k_given]
+        elif use_persistence:
             cand, _ = persistence_candidates(Z, k_max=max(4, int(np.sqrt(n))))
         else:
             cand = [k_true if k_true is not None else 8]

@@ -26,7 +26,6 @@ for ax, metric in zip(axes, ["NMI", "ARI"]):
     ax.grid(axis="y", alpha=0.3)
     ax.set_title(f"(a) Ablation on {metric}" if metric == "NMI" else f"(b) Ablation on {metric}", fontsize=11)
 axes[0].legend(fontsize=8.5, ncol=2)
-fig.suptitle("Fig. 6  Ablation study of PHSCD components on real and synthetic networks", y=1.03, fontsize=12)
 plt.tight_layout()
 plt.savefig(os.path.join(FIG, "fig6_ablation.png"), dpi=300, bbox_inches="tight")
 plt.savefig(os.path.join(FIG, "fig6_ablation.pdf"), bbox_inches="tight")

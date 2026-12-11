@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
 """Dataset loading utilities: real-world networks (Newman collection) and LFR benchmark."""
-import sys as _sys
-_sys.path.append('/mnt/agents/pylibs')
 import os
 import networkx as nx
 import numpy as np

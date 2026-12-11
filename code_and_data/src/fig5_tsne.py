@@ -38,7 +38,6 @@ for ax, lab, ttl in [(axes[0], y, "(a) Ground truth (12 conferences)"),
     ax.set_title(ttl, fontsize=11)
     ax.set_xticks([]); ax.set_yticks([])
 axes[0].legend(loc="lower left", fontsize=9, framealpha=0.9)
-fig.suptitle("Fig. 5  t-SNE projection of the learned node embeddings (Football network)", y=1.02, fontsize=12)
 plt.tight_layout()
 plt.savefig(os.path.join(FIG, "fig5_tsne.png"), dpi=300, bbox_inches="tight")
 plt.savefig(os.path.join(FIG, "fig5_tsne.pdf"), bbox_inches="tight")

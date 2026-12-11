@@ -32,7 +32,6 @@ for m, (mk, col) in STYLE.items():
 ax.set_xlabel("Number of nodes $n$"); ax.set_ylabel("NMI")
 ax.set_title("(b) Accuracy vs. network size (LFR, $\\mu$=0.4)")
 ax.grid(alpha=0.3); ax.legend(fontsize=9)
-fig.suptitle("Fig. 10  Scalability of PHSCD and baselines on LFR benchmarks", y=1.03, fontsize=12)
 plt.tight_layout()
 plt.savefig(os.path.join(FIG, "fig10_runtime.png"), dpi=300, bbox_inches="tight")
 plt.savefig(os.path.join(FIG, "fig10_runtime.pdf"), bbox_inches="tight")

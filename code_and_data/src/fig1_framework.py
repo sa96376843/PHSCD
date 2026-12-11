@@ -34,7 +34,7 @@ box(5.95, 1.55, 2.55, 1.75, "Stage 2: Persistent Homology",
 box(9.05, 1.55, 2.15, 1.75, "Stage 3: Seed-Guided",
     ["Centroids from seeds", "Constrained k-means", "(seeds fixed)"], fc="#e8f0fe")
 box(11.3, 0.55, 2.05, 1.75, "Stage 4: Refinement",
-    ["Margin tau-filter", "Local modularity gain", "Boundary reassignment"], fc="#f5e8f8")
+    [r"Margin $\gamma_\beta$-filter", "Local modularity gain $\Delta Q$", "Boundary reassignment"], fc="#f5e8f8")
 box(11.3, 2.75, 2.05, 1.15, "Output", ["Partition C*", "Estimated k"], fc="#fdebd0")
 
 arrow(2.30, 2.42, 2.85, 2.42)
@@ -49,7 +49,6 @@ ax.add_patch(FancyArrowPatch((1.2, 1.55), (10.1, 1.55), arrowstyle="-|>",
 ax.text(5.6, 0.62, "prior labels flow to Stage 3 (semi-supervised guidance)",
         fontsize=8.5, color="#b9770e", ha="center", style="italic")
 
-plt.title("Fig. 1  The overall framework of the proposed PHSCD algorithm", fontsize=12, pad=10)
 plt.tight_layout()
 plt.savefig(os.path.join(FIG, "fig1_framework.png"), dpi=300, bbox_inches="tight")
 plt.savefig(os.path.join(FIG, "fig1_framework.pdf"), bbox_inches="tight")

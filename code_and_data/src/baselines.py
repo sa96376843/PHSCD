@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
 """Baseline community detection methods and evaluation metrics."""
-import sys as _sys
-_sys.path.append('/mnt/agents/pylibs')
 import numpy as np
 import networkx as nx
 import igraph as ig

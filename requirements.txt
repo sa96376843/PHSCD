@@ -1,0 +1,11 @@
+numpy
+scipy
+networkx
+scikit-learn
+gensim
+python-louvain
+python-igraph
+leidenalg
+matplotlib
+pandas
+python-docx

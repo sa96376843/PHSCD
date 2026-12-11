@@ -35,7 +35,6 @@ for ax, lab, ttl in [(axes[0], y, "(a) Ground truth"),
     nx.draw_networkx_nodes(G, pos, nodelist=seeds, ax=ax, node_color="none",
                            node_size=340, node_shape="s", linewidths=1.6, edgecolors="black")
     ax.set_title(ttl, fontsize=11); ax.axis("off")
-fig.suptitle("Fig. 9  Community assignments on Zachary's Karate Club (squares = seed nodes)", y=1.03, fontsize=12)
 plt.tight_layout()
 plt.savefig(os.path.join(FIG, "fig9_karate.png"), dpi=300, bbox_inches="tight")
 plt.savefig(os.path.join(FIG, "fig9_karate.pdf"), bbox_inches="tight")
